@@ -1,17 +1,15 @@
 :root {
   --color-ink: #14251f;
   --color-green: #164936;
+  --color-kelly: #4cbb17;
   --color-sage: #e4eee8;
   --color-lime: #d5ee69;
-  --color-paper: #f8f8f2;
   --color-white: #ffffff;
-  --color-muted: #53645c;
-  --color-line: #c8cec6;
-  --color-footer-muted: #c9d3cc;
-  --color-hero-text: #e0e8e2;
-  --color-data-section: #e9ede7;
+  --color-muted: #263e2a;
+  --color-line: #347f2b;
+  --color-footer-muted: #dce8dc;
+  --color-shadow: rgba(20, 37, 31, 0.18);
   --color-overlay: rgba(10, 28, 21, 0.68);
-  --color-shadow: rgba(20, 37, 31, 0.08);
 
   --font-display: "DM Serif Display", Georgia, serif;
   --font-body: "DM Sans", Arial, sans-serif;
@@ -21,10 +19,10 @@
   --space-3: 1.5rem;
   --space-4: 2rem;
   --space-5: 3rem;
-  --space-6: 5rem;
+  --space-6: 4rem;
 
   --content-width: 72rem;
-  --border-radius: 0.2rem;
+  --border-radius: 0.25rem;
   --card-shadow: 0 0.25rem 1rem var(--color-shadow);
 }
 
@@ -35,7 +33,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-paper);
+  background: var(--color-kelly);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -108,12 +106,12 @@ a:hover {
 .site-header {
   position: relative;
   z-index: 10;
-  background: var(--color-paper);
+  background: var(--color-kelly);
   border-bottom: 1px solid var(--color-line);
 }
 
 .navbar-brand {
-  color: var(--color-green);
+  color: var(--color-ink);
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -121,7 +119,7 @@ a:hover {
 }
 
 .navbar-brand:hover {
-  color: var(--color-ink);
+  color: var(--color-white);
 }
 
 .nav-link {
@@ -131,21 +129,21 @@ a:hover {
 }
 
 .nav-link:hover {
-  color: var(--color-green);
+  color: var(--color-white);
 }
 
 .navbar-toggler {
-  border-color: var(--color-green);
+  border-color: var(--color-ink);
 }
 
 .navbar-toggler:focus {
-  box-shadow: 0 0 0 0.2rem rgba(22, 73, 54, 0.25);
+  box-shadow: 0 0 0 0.2rem rgba(20, 37, 31, 0.25);
 }
 
 .hero {
   position: relative;
   display: flex;
-  min-height: 78vh;
+  min-height: 68vh;
   align-items: center;
   overflow: hidden;
   background: var(--color-ink);
@@ -159,7 +157,7 @@ a:hover {
   background: linear-gradient(
     90deg,
     var(--color-overlay),
-    rgba(10, 28, 21, 0.35)
+    rgba(10, 28, 21, 0.28)
   );
   content: "";
 }
@@ -177,8 +175,8 @@ a:hover {
 .hero-content {
   position: relative;
   z-index: 1;
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-6);
+  padding-top: clamp(3rem, 8vw, 5rem);
+  padding-bottom: clamp(3rem, 8vw, 5rem);
 }
 
 .eyebrow {
@@ -202,7 +200,7 @@ a:hover {
 
 .byline {
   margin-top: var(--space-3);
-  color: var(--color-hero-text);
+  color: var(--color-white);
   font-size: 0.9rem;
 }
 
@@ -231,7 +229,7 @@ a:hover {
   z-index: 1;
   max-width: 80%;
   padding: 0.35rem 0.6rem;
-  background: rgba(20, 37, 31, 0.75);
+  background: rgba(20, 37, 31, 0.8);
   color: var(--color-white);
   font-size: 0.75rem;
 }
@@ -240,7 +238,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--color-white);
+  background: var(--color-kelly);
   border-bottom: 1px solid var(--color-line);
 }
 
@@ -260,13 +258,13 @@ a:hover {
 }
 
 .story-nav a:hover {
-  color: var(--color-green);
+  color: var(--color-white);
   text-decoration: underline;
 }
 
 .story-intro {
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-4);
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 
 .lead {
@@ -276,20 +274,21 @@ a:hover {
 }
 
 .story-section {
-  padding-top: var(--space-5);
-  padding-bottom: var(--space-5);
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 .photo-band {
   margin: var(--space-3) 0;
-  background: var(--color-ink);
+  background: var(--color-green);
 }
 
 .photo-band img {
   display: block;
   width: 100%;
-  max-height: 42rem;
+  height: clamp(14rem, 38vw, 28rem);
   object-fit: cover;
+  object-position: center;
 }
 
 figure {
@@ -310,7 +309,7 @@ figcaption,
 }
 
 .timeline-section {
-  padding-top: var(--space-5);
+  padding-top: clamp(2rem, 5vw, 3.5rem);
   padding-bottom: var(--space-6);
 }
 
@@ -330,10 +329,10 @@ figcaption,
 
 .filter-button {
   padding: 0.6rem 1rem;
-  border: 2px solid var(--color-green);
+  border: 2px solid var(--color-ink);
   border-radius: 999px;
   background: transparent;
-  color: var(--color-green);
+  color: var(--color-ink);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -341,7 +340,7 @@ figcaption,
 
 .filter-button:hover,
 .filter-button.is-active {
-  background: var(--color-green);
+  background: var(--color-ink);
   color: var(--color-white);
 }
 
@@ -359,7 +358,8 @@ figcaption,
   grid-template-columns: 6rem 1fr;
   gap: var(--space-3);
   padding: var(--space-3);
-  border-left: 5px solid var(--color-lime);
+  border-left: 5px solid var(--color-green);
+  border-radius: var(--border-radius);
   background: var(--color-white);
   box-shadow: var(--card-shadow);
 }
@@ -379,9 +379,9 @@ figcaption,
 }
 
 .quote-section {
-  padding: var(--space-6) 0;
+  padding: clamp(3rem, 7vw, 5rem) 0;
   background: var(--color-sage);
-  border-left: 0.75rem solid var(--color-lime);
+  border-left: 0.75rem solid var(--color-green);
 }
 
 blockquote {
@@ -405,33 +405,38 @@ blockquote cite {
 .photo-grid img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: clamp(13rem, 27vw, 20rem);
+  border-radius: var(--border-radius);
   object-fit: cover;
+  object-position: center;
 }
 
 .data-section {
-  padding: var(--space-6) 0;
-  background: var(--color-data-section);
+  padding: clamp(3rem, 7vw, 5rem) 0;
+  background: var(--color-kelly);
 }
 
 .data-card {
   height: 100%;
   padding: var(--space-2);
+  border-radius: var(--border-radius);
   background: var(--color-white);
   box-shadow: var(--card-shadow);
 }
 
-.datawrapper-frame,
-.chart-frame iframe {
+.datawrapper-frame {
   display: block;
   width: 100%;
-  min-height: 22rem;
+  height: 28rem;
   border: 0;
 }
 
-.map-card .datawrapper-frame,
-.map-card .chart-frame iframe {
-  min-height: 30rem;
+.map-frame {
+  height: 28rem;
+}
+
+.yards-frame {
+  height: 30rem;
 }
 
 .photo-grid {
@@ -473,7 +478,7 @@ blockquote cite {
   }
 
   .hero {
-    min-height: 72vh;
+    min-height: 58vh;
   }
 
   .story-nav .container {
@@ -496,14 +501,19 @@ blockquote cite {
     grid-template-columns: 1fr;
   }
 
-  .datawrapper-frame,
-  .chart-frame iframe {
-    min-height: 26rem;
+  .photo-band img {
+    height: 16rem;
   }
 
-  .map-card .datawrapper-frame,
-  .map-card .chart-frame iframe {
-    min-height: 28rem;
+  .story-photo img,
+  .photo-grid img {
+    height: 14rem;
+  }
+
+  .datawrapper-frame,
+  .map-frame,
+  .yards-frame {
+    height: 26rem;
   }
 
   .hero-credit {
@@ -513,24 +523,24 @@ blockquote cite {
 
 @media (min-width: 768px) and (max-width: 991.98px) {
   .hero {
-    min-height: 68vh;
+    min-height: 62vh;
+  }
+
+  .story-photo img,
+  .photo-grid img {
+    height: 16rem;
   }
 
   .datawrapper-frame,
-  .chart-frame iframe {
-    min-height: 25rem;
+  .map-frame,
+  .yards-frame {
+    height: 28rem;
   }
 }
 
 @media (min-width: 992px) and (max-width: 1199.98px) {
   .hero {
-    min-height: 75vh;
-  }
-}
-
-@media (min-width: 1200px) {
-  .hero-content {
-    max-width: var(--content-width);
+    min-height: 65vh;
   }
 }
 
