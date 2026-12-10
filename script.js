@@ -1,31 +1,44 @@
-const filterButtons = document.querySelectorAll(".filter-button");
-const timelineItems = document.querySelectorAll(".timeline-item");
-const filterStatus = document.querySelector("#filter-status");
+document.addEventListener("DOMContentLoaded", () => {
+  const filterButtons = document.querySelectorAll(".filter-button");
+  const timelineItems = document.querySelectorAll(".timeline-item");
+  const filterStatus = document.querySelector("#filter-status");
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const selectedFilter = button.dataset.filter;
-    let visibleItems = 0;
+  if (filterButtons.length === 0 || timelineItems.length === 0) {
+    return;
+  }
 
-    filterButtons.forEach((item) => {
-      const isSelected = item === button;
-      item.classList.toggle("is-active", isSelected);
-      item.setAttribute("aria-pressed", String(isSelected));
-    });
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedFilter = button.dataset.filter;
 
-    timelineItems.forEach((item) => {
-      const shouldShow =
-        selectedFilter === "all" || item.dataset.stage === selectedFilter;
+      filterButtons.forEach((filterButton) => {
+        const isSelected = filterButton === button;
 
-      item.hidden = !shouldShow;
+        filterButton.classList.toggle("is-active", isSelected);
+        filterButton.setAttribute("aria-pressed", String(isSelected));
+      });
 
-      if (shouldShow) {
-        visibleItems += 1;
+      let visibleItems = 0;
+
+      timelineItems.forEach((item) => {
+        const matchesFilter =
+          selectedFilter === "all" ||
+          item.dataset.stage === selectedFilter;
+
+        item.hidden = !matchesFilter;
+
+        if (matchesFilter) {
+          visibleItems += 1;
+        }
+      });
+
+      if (filterStatus) {
+        const filterLabel =
+          selectedFilter === "all" ? "all stages" : selectedFilter;
+
+        filterStatus.textContent =
+          `Showing ${visibleItems} timeline milestones for ${filterLabel}.`;
       }
     });
-
-    const label = selectedFilter === "all" ? "all stages" : selectedFilter;
-    filterStatus.textContent =
-      `Showing ${visibleItems} timeline milestones for ${label}.`;
   });
 });
